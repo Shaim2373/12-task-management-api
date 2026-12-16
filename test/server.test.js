@@ -6,3 +6,24 @@ test('health endpoint responds',async()=>{const r=await fetch(base+'/api/health'
 test('valid records pass validation',()=>assert.equal(validate(sample),null));
 test('invalid records are rejected',()=>{assert.match(validate({}),/Missing field/);assert.match(validate({unexpected:true}),/Unknown field/)});
 test('REST API creates, reads and deletes a record',async()=>{const created=await fetch(base+'/api/'+resource,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(sample)});assert.equal(created.status,201);const body=await created.json();assert.ok(body.data.id);const read=await fetch(base+'/api/'+resource+'/'+body.data.id);assert.equal(read.status,200);assert.equal((await read.json()).data.id,body.data.id);const removed=await fetch(base+'/api/'+resource+'/'+body.data.id,{method:'DELETE'});assert.equal(removed.status,200)});
+
+test('REST API supports update, search, invalid JSON and missing records',async()=>{
+ const created=await fetch(base+'/api/'+resource,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(sample)});
+ assert.equal(created.status,201);const item=(await created.json()).data;
+ const field=Object.keys(sample)[0],updatedValue='updated-'+Date.now();
+ const changed=await fetch(base+'/api/'+resource+'/'+item.id,{method:'PATCH',headers:{'content-type':'application/json'},body:JSON.stringify({[field]:updatedValue})});
+ assert.equal(changed.status,200);assert.equal((await changed.json()).data[field],updatedValue);
+ const searched=await fetch(base+'/api/'+resource+'?q='+encodeURIComponent(updatedValue));
+ assert.equal(searched.status,200);assert.ok((await searched.json()).count>=1);
+ const invalid=await fetch(base+'/api/'+resource,{method:'POST',headers:{'content-type':'application/json'},body:'{'});
+ assert.equal(invalid.status,400);
+ const missing=await fetch(base+'/api/'+resource+'/missing-record-id');
+ assert.equal(missing.status,404);
+ await fetch(base+'/api/'+resource+'/'+item.id,{method:'DELETE'});
+});
+test('authentication rejects malformed tokens and invalid email registration',async()=>{
+ const me=await fetch(base+'/api/auth/me',{headers:{authorization:'Bearer malformed.token'}});
+ assert.equal(me.status,401);
+ const registration=await fetch(base+'/api/auth/register',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({email:'not-an-email',password:'long-enough-password'})});
+ assert.equal(registration.status,400);
+});
