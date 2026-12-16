@@ -46,7 +46,7 @@ npm start
 ```
 
 ## Not included yet
-Kanban drag-and-drop, due dates, assignments, comments, notifications, projects/teams and per-user task isolation. This is a portfolio MVP, not a production task SaaS.
+All authenticated users currently share the same dataset; per-user record ownership/isolation is not implemented. Kanban drag-and-drop, due dates, assignments, comments, notifications, projects/teams and per-user task isolation. This is a portfolio MVP, not a production task SaaS.
 
 ## Stack
 HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
