@@ -1,16 +1,14 @@
-# Taskflow — Task Management API
+# Taskflow — Task Management MVP
 
-A task management dashboard backed by a Node.js REST API and SQLite database.
+A task CRUD dashboard backed by a Node.js REST API and SQLite database.
 
-## Features
-- Create, edit and delete tasks
-- Search/filter tasks
-- Track task priority and status
-- REST API with validation and persistent storage
-- Register/login interface with bearer-token storage
+## Implemented
+- Create, edit, delete and search task records
+- Title, priority and status fields
+- Backend API validation and SQLite persistence
+- Register/login interface and bearer-token storage
 - Optional API authentication enforcement
-
-The browser UI calls the backend API; task records are not stored only in localStorage.
+- Responsive interface and safe text rendering
 
 ## Run locally
 Requirements: Node.js 20+ and npm.
@@ -32,8 +30,8 @@ Open http://localhost:3000.
 - `DELETE /api/tasks/:id`
 - `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
 
-## Authentication and storage
-Authentication is optional by default. To require a valid bearer token for task API routes, set `AUTH_REQUIRED=true` and provide a random `SESSION_SECRET` of at least 32 characters.
+## Authentication and data
+Authentication is optional by default. Set `AUTH_REQUIRED=true` and a random `SESSION_SECRET` of at least 32 characters to protect task API routes. Tasks use `data/app.sqlite`; password hashes use `data/users.json`.
 
 Bash:
 ```bash
@@ -47,10 +45,8 @@ $env:SESSION_SECRET="replace-with-a-random-secret-at-least-32-chars"
 npm start
 ```
 
-Task records use SQLite in `data/app.sqlite`; account hashes are stored in `data/users.json`.
-
-## Scope
-Authenticated accounts currently share the same application workspace; per-user tenant/record ownership isolation is not implemented. This is a portfolio task manager/API MVP, not a production multi-tenant SaaS. Add role-based access, HTTPS, backups, rate limiting and monitoring before public deployment.
+## Not included yet
+Kanban drag-and-drop, due dates, assignments, comments, notifications, projects/teams and per-user task isolation. This is a portfolio MVP, not a production task SaaS.
 
 ## Stack
 HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
