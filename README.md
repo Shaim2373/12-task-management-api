@@ -1,25 +1,18 @@
 # Taskflow — Task Management API
 
-Task management dashboard with a browser-local demo UI and a separately testable Node.js REST API.
+A task management dashboard backed by a Node.js REST API and SQLite database.
 
-## Browser UI
-- Create and manage tasks
-- Filter tasks by status/priority
-- Local sample data and localStorage persistence
+## Features
+- Create, edit and delete tasks
+- Search/filter tasks
+- Track task priority and status
+- REST API with validation and persistent storage
+- Register/login interface with bearer-token storage
+- Optional API authentication enforcement
 
-The browser UI currently uses a local adapter and is **not yet wired to the REST API**.
+The browser UI calls the backend API; task records are not stored only in localStorage.
 
-## REST API
-- `GET /api/health`
-- `GET /api/tasks?q=keyword`
-- `GET /api/tasks/:id`
-- `POST /api/tasks` — `{"title":"Ship feature","priority":1,"status":"todo"}`
-- `PATCH /api/tasks/:id`
-- `DELETE /api/tasks/:id`
-- Optional bearer-token authentication via `/api/auth/register`, `/api/auth/login`, and `/api/auth/me`
-- SQLite record persistence and request validation
-
-## Run and test
+## Run locally
 Requirements: Node.js 20+ and npm.
 
 ```bash
@@ -30,7 +23,17 @@ npm start
 
 Open http://localhost:3000.
 
-To require authentication, set a random `SESSION_SECRET` of at least 32 characters and enable `AUTH_REQUIRED=true`.
+## API
+- `GET /api/health`
+- `GET /api/tasks?q=keyword`
+- `GET /api/tasks/:id`
+- `POST /api/tasks` — `{"title":"Ship feature","priority":1,"status":"todo"}`
+- `PATCH /api/tasks/:id`
+- `DELETE /api/tasks/:id`
+- `POST /api/auth/register`, `POST /api/auth/login`, `GET /api/auth/me`
+
+## Authentication and storage
+Authentication is optional by default. To require a valid bearer token for task API routes, set `AUTH_REQUIRED=true` and provide a random `SESSION_SECRET` of at least 32 characters.
 
 Bash:
 ```bash
@@ -44,13 +47,13 @@ $env:SESSION_SECRET="replace-with-a-random-secret-at-least-32-chars"
 npm start
 ```
 
-Credentials are stored in `data/users.json`; tasks use SQLite in `data/app.sqlite`.
+Task records use SQLite in `data/app.sqlite`; account hashes are stored in `data/users.json`.
 
-## Limitations
-The UI and API are separate; authentication is optional unless enabled. This is a learning/portfolio API, not a production task SaaS.
+## Scope
+This is a portfolio task manager/API MVP, not a production multi-tenant SaaS. Add role-based access, HTTPS, backups, rate limiting and monitoring before public deployment.
 
 ## Stack
-HTML · CSS · Vanilla JavaScript · Node.js · SQLite
+HTML · CSS · Vanilla JavaScript · Node.js · SQLite · Node test runner
 
 ## License
 MIT
