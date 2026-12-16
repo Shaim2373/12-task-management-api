@@ -1,36 +1,56 @@
-# Taskflow API Console
+# Taskflow — Task Management API
 
-Task management API playground
+Task management dashboard with a browser-local demo UI and a separately testable Node.js REST API.
 
-An interactive task console with CRUD, status filters and a documented REST API contract. Includes a local mock adapter; no remote server is implied.
+## Browser UI
+- Create and manage tasks
+- Filter tasks by status/priority
+- Local sample data and localStorage persistence
 
-## Features
-- Responsive single-page interface
-- Create and delete records
-- Search/filter records
-- Persistent browser storage using localStorage
-- Resettable sample data
-- Accessible labels and live status feedback
+The browser UI currently uses a local adapter and is **not yet wired to the REST API**.
 
-## Run locally
-No build step or dependencies are required.
+## REST API
+- `GET /api/health`
+- `GET /api/tasks?q=keyword`
+- `GET /api/tasks/:id`
+- `POST /api/tasks` — `{"title":"Ship feature","priority":1,"status":"todo"}`
+- `PATCH /api/tasks/:id`
+- `DELETE /api/tasks/:id`
+- Optional bearer-token authentication via `/api/auth/register`, `/api/auth/login`, and `/api/auth/me`
+- SQLite record persistence and request validation
 
-1. Clone this repository.
-2. Open `index.html` in a modern browser.
-
-For local development, you can also run a static server:
+## Run and test
+Requirements: Node.js 20+ and npm.
 
 ```bash
-python -m http.server 8000
+npm install
+npm test
+npm start
 ```
 
-Then visit http://localhost:8000.
+Open http://localhost:3000.
 
-## Scope and limitations
-This is a functional browser-side MVP. It does not include a hosted backend, multi-user synchronization, authentication, or payment processing. Sample data is fictional and stored only in the current browser.
+To require authentication, set a random `SESSION_SECRET` of at least 32 characters and enable `AUTH_REQUIRED=true`.
 
-## Tech
-HTML5 · CSS3 · Vanilla JavaScript
+Bash:
+```bash
+AUTH_REQUIRED=true SESSION_SECRET="replace-with-a-random-secret-at-least-32-chars" npm start
+```
+
+PowerShell:
+```powershell
+$env:AUTH_REQUIRED="true"
+$env:SESSION_SECRET="replace-with-a-random-secret-at-least-32-chars"
+npm start
+```
+
+Credentials are stored in `data/users.json`; tasks use SQLite in `data/app.sqlite`.
+
+## Limitations
+The UI and API are separate; authentication is optional unless enabled. This is a learning/portfolio API, not a production task SaaS.
+
+## Stack
+HTML · CSS · Vanilla JavaScript · Node.js · SQLite
 
 ## License
 MIT
